@@ -1,0 +1,94 @@
+/* ── Google Font ──────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* ── Design Tokens ─────────────────────────────── */
+:root {
+  --bg-base:       #080d14;
+  --bg-surface:    #0d1520;
+  --bg-elevated:   #111e2d;
+  --bg-green:      #0a1e16;
+  --bg-card:       #0f1c2b;
+
+  --border:        rgba(255, 255, 255, 0.07);
+  --border-accent: rgba(16, 185, 129, 0.30);
+  --border-hover:  rgba(16, 185, 129, 0.22);
+  --border-input:  rgba(255, 255, 255, 0.12);
+
+  --text-primary:   #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.55);
+  --text-muted:     rgba(255, 255, 255, 0.28);
+  --text-accent:    #34d399;
+
+  --accent:        #10b981;
+  --accent-light:  #34d399;
+  --accent-dim:    rgba(16, 185, 129, 0.12);
+  --accent-hover:  #059669;
+
+  /* Meal type colours */
+  --breakfast-color:   #f59e0b;
+  --breakfast-dim:     rgba(245, 158, 11, 0.12);
+  --breakfast-border:  rgba(245, 158, 11, 0.28);
+
+  --lunch-color:   #22d3ee;
+  --lunch-dim:     rgba(34, 211, 238, 0.10);
+  --lunch-border:  rgba(34, 211, 238, 0.25);
+
+  --snacks-color:  #a78bfa;
+  --snacks-dim:    rgba(167, 139, 250, 0.12);
+  --snacks-border: rgba(167, 139, 250, 0.28);
+
+  --dinner-color:  #34d399;
+  --dinner-dim:    rgba(52, 211, 153, 0.10);
+  --dinner-border: rgba(52, 211, 153, 0.25);
+
+  --danger:        #f43f5e;
+  --danger-dim:    rgba(244, 63, 94, 0.12);
+  --warning:       #f59e0b;
+  --warning-dim:   rgba(245, 158, 11, 0.12);
+  --info:          #60a5fa;
+  --info-dim:      rgba(96, 165, 250, 0.12);
+
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   18px;
+  --radius-xl:   24px;
+  --radius-pill: 999px;
+
+  --shadow-sm:   0 2px 12px rgba(0, 0, 0, 0.25);
+  --shadow-md:   0 4px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg:   0 8px 40px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 8px 32px rgba(16, 185, 129, 0.15);
+
+  --font: 'Inter', sans-serif;
+  --tr:   0.22s ease;
+}
+
+/* ── Reset ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html   { font-family: var(--font); scroll-behavior: smooth; }
+body   { background: var(--bg-base); color: var(--text-primary); -webkit-font-smoothing: antialiased; line-height: 1.6; min-height: 100vh; }
+a      { text-decoration: none; color: inherit; }
+button { font-family: var(--font); cursor: pointer; border: none; outline: none; background: none; }
+input, select, textarea { font-family: var(--font); }
+ul     { list-style: none; }
+img    { display: block; max-width: 100%; }
+
+/* ── Keyframes ─────────────────────────────────── */
+@keyframes fadeUp    { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn    { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideIn   { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes pulse     { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+@keyframes spin      { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes shimmer   { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes pop       { 0% { transform: scale(0.92); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+/* ── Utility ───────────────────────────────────── */
+.fade-up  { animation: fadeUp  0.5s ease both; }
+.fade-in  { animation: fadeIn  0.4s ease both; }
+.slide-in { animation: slideIn 0.45s ease both; }
+
+/* Scrollbar */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-surface); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.10); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.20); }

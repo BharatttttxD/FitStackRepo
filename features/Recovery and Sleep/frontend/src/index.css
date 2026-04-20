@@ -1,0 +1,54 @@
+/**
+ * =========================================================================
+ * FILE EXPLANATION FOR BEGINNERS:
+ * This 'index.css' is the master styling file for the Stress Relief app.
+ * It defines the entire color palette ('Design Tokens' at the very top) 
+ * so if you ever want to change the green to blue, you change it once here
+ * and the whole app updates. It also styles the slim, attractive scrollbar.
+ * =========================================================================
+ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; 
+}
+
+:root {
+  --bg-deep: #0b0f1a;        
+  --bg-card: #111827;       
+  --bg-card-hover: #1a2332;  
+  --accent: #00c896;         
+  --accent-dim: rgba(0, 200, 150, 0.15);
+  --accent-glow: rgba(0, 200, 150, 0.25); 
+  --border-color: #1e2d45;   
+  --text-white: #ffffff;
+  --text-muted: #94a3b8;     
+  --text-dim: #64748b;       
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-white);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 1. The width of the scrollbar area */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}

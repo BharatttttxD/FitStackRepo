@@ -1,0 +1,128 @@
+/* ── Design tokens ─────────────────────────────── */
+:root {
+  --bg-base:       #080d14;
+  --bg-surface:    #0d1520;
+  --bg-elevated:   #111e2d;
+  --bg-green:      #0a1e16;
+  --border:        rgba(255, 255, 255, 0.07);
+  --border-green:  rgba(16, 185, 129, 0.35);
+  --border-hover:  rgba(16, 185, 129, 0.28);
+
+  --text-primary:   #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.45);
+  --text-muted:     rgba(255, 255, 255, 0.25);
+
+  --accent:        #10b981;
+  --accent-light:  #34d399;
+  --accent-dim:    rgba(16, 185, 129, 0.12);
+
+  --pink:   #f472b6;
+  --purple: #a78bfa;
+  --blue:   #60a5fa;
+
+  --radius-sm:  10px;
+  --radius-md:  16px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+  --radius-pill: 999px;
+
+  --shadow-card:  0 2px 24px rgba(0, 0, 0, 0.3);
+  --shadow-green: 0 8px 32px rgba(16, 185, 129, 0.12);
+  --shadow-glow:  0 0 80px rgba(16, 185, 129, 0.08);
+
+  --font: 'Inter', sans-serif;
+  --transition: 0.25s ease;
+}
+
+/* ── Reset ─────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font);
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+button { font-family: var(--font); cursor: pointer; border: none; outline: none; }
+ul { list-style: none; }
+
+/* ── Scroll-reveal utility ─────────────────────── */
+.inview {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.inview.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* If motion is reduced or IntersectionObserver never fires, still show content */
+@media (prefers-reduced-motion: reduce) {
+  .inview {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ── Keyframes ─────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes bounceDot {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.25; }
+}
+@keyframes floatA {
+  0%, 100% { transform: translateY(0) rotate(12deg); }
+  50%       { transform: translateY(-12px) rotate(12deg); }
+}
+@keyframes floatB {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50%       { transform: translateY(-16px) rotate(-8deg); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ── Animation helpers ─────────────────────────── */
+/* Do not set opacity:0 on the element alone — if animations are off, the hero stays blank.
+   Keyframes + fill-mode keep the first frame until the animation runs. */
+.fade-up {
+  animation: fadeUp 0.72s ease forwards;
+  animation-fill-mode: both;
+}
+.d1 { animation-delay: 0.08s; }
+.d2 { animation-delay: 0.20s; }
+.d3 { animation-delay: 0.32s; }
+.d4 { animation-delay: 0.44s; }
+.d5 { animation-delay: 0.56s; }
+.d6 { animation-delay: 0.68s; }
+.d7 { animation-delay: 0.80s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

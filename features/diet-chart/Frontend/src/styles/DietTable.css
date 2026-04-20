@@ -1,0 +1,344 @@
+/* ── Diet Table Section ─────────────────────────── */
+.diet-table-section {
+  animation: fadeUp 0.55s ease both;
+}
+
+/* Result header */
+.diet-result__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.diet-result__label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.diet-result__label-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  animation: pulse 2s ease-in-out infinite;
+}
+.diet-result__title {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+.diet-result__sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Stats strip */
+.diet-stats {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.diet-stat {
+  flex: 1;
+  min-width: 110px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: border-color var(--tr), transform var(--tr);
+}
+.diet-stat:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-2px);
+}
+.diet-stat__icon {
+  width: 36px; height: 36px;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.diet-stat__icon--green  { background: var(--accent-dim);  border: 1px solid var(--border-accent); }
+.diet-stat__icon--blue   { background: var(--info-dim);    border: 1px solid rgba(96,165,250,0.25); }
+.diet-stat__icon--purple { background: var(--purple-dim);  border: 1px solid rgba(167,139,250,0.25); }
+.diet-stat__icon--warn   { background: rgba(245,158,11,.10); border: 1px solid rgba(245,158,11,.25); }
+.diet-stat__val  { font-size: 16px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.02em; }
+.diet-stat__lbl  { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+
+/* Table wrapper */
+.diet-table-wrap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+.diet-table-scroll {
+  overflow-x: auto;
+}
+
+/* Table */
+.diet-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+/* Head */
+.diet-table thead tr {
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+.diet-table thead th {
+  padding: 14px 18px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-align: left;
+  white-space: nowrap;
+}
+.diet-table thead th:first-child {
+  color: var(--accent-light);
+  min-width: 120px;
+}
+
+/* Body rows */
+.diet-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background var(--tr);
+}
+.diet-table tbody tr:last-child { border-bottom: none; }
+.diet-table tbody tr:nth-child(odd)  { background: transparent; }
+.diet-table tbody tr:nth-child(even) { background: rgba(255,255,255,0.025); }
+.diet-table tbody tr:hover           { background: rgba(16,185,129,0.05); }
+
+/* Cells */
+.diet-table td {
+  padding: 16px 18px;
+  vertical-align: top;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+  min-width: 160px;
+}
+.diet-table td:first-child { min-width: 0; }
+
+/* Day cell */
+.day-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.day-cell__name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.day-cell__num {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Today highlight */
+.row-today .day-cell__name { color: var(--accent-light); }
+.row-today td:first-child {
+  border-left: 3px solid var(--accent);
+  padding-left: 15px;
+}
+
+/* Meal cell */
+.meal-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.meal-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.meal-item::before {
+  content: "•";
+  color: var(--accent);
+  font-size: 10px;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+/* Calories cell */
+.cal-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.cal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-light);
+  background: var(--accent-dim);
+  border: 1px solid rgba(16,185,129,0.22);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+}
+
+/* ── Skeleton loader ────────────────────────────── */
+.skeleton-section { animation: fadeIn 0.4s ease; }
+.skeleton-header  { margin-bottom: 28px; }
+.skeleton-bar {
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--bg-surface) 25%,
+    var(--bg-elevated) 50%,
+    var(--bg-surface) 75%
+  );
+  background-size: 600px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+.skeleton-title { height: 32px; width: 260px; margin-bottom: 10px; }
+.skeleton-sub   { height: 16px; width: 180px; }
+
+.skeleton-stats { display: flex; gap: 12px; margin-bottom: 28px; }
+.skeleton-stat  { flex: 1; height: 64px; border-radius: var(--radius-lg); }
+
+.skeleton-table-wrap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+.skeleton-row {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  padding: 16px 18px;
+}
+.skeleton-row:last-child { border-bottom: none; }
+.skeleton-cell {
+  flex: 1;
+  height: 48px;
+  margin-right: 18px;
+  border-radius: 6px;
+}
+.skeleton-row:first-child .skeleton-cell { height: 20px; }
+
+/* ── Download PDF Button ─────────────────────────── */
+.btn-download-pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-lg, 10px);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  flex-shrink: 0;
+  align-self: flex-start;
+  transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+.btn-download-pdf::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.18) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+.btn-download-pdf:hover:not(:disabled)::after { transform: translateX(100%); }
+.btn-download-pdf:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+}
+.btn-download-pdf:active:not(:disabled) { transform: translateY(0); }
+.btn-download-pdf:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-pdf-icon {
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* Spinner inside PDF button */
+.btn-pdf-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Toast notification ──────────────────────────── */
+.pdf-toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  animation: toastSlideIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  max-width: 340px;
+}
+.pdf-toast--success {
+  background: linear-gradient(135deg, #052e16, #064e3b);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #34d399;
+}
+.pdf-toast--error {
+  background: linear-gradient(135deg, #1c0a0a, #3b0f0f);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #f87171;
+}
+@keyframes toastSlideIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0)   scale(1);    }
+}

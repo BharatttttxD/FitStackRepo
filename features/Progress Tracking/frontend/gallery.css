@@ -1,0 +1,154 @@
+:root {
+  --primary-gradient: linear-gradient(135deg, #00c896 0%, #00a878 100%);
+  --accent-green: #00c896;           
+  --bg-dark: #0b0f1a;               
+  --card-bg: #131c2d;             
+  --card-bg-hover: #182336;        
+  --border: 1px solid #1e2d45;      
+  --text-white: #ffffff;            
+  --text-muted: #94a3b8;           
+  --delete-red: #ef4444;            
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 40px;
+    position: relative;
+    min-height: 100vh; 
+    overflow-x: hidden; 
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: -5px; 
+    left: -5px;
+    width: 110%; 
+    height: 110%;
+    
+    background-image: url('gym_background.jpg'); 
+    z-index: 1;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(5px);
+    opacity: 0.25; 
+    z-index: -1;
+}
+
+h1 {
+    font-size: 3.5rem;
+    text-align: center;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;        
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -2px;
+}
+
+.upload-section {
+    background: var(--card-bg);
+    border: var(--border);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 50px;
+}
+
+input {
+    background: var(--card-bg);
+    border: var(--border);
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+button {
+    background: var(--primary-gradient);
+    border: none;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.month-section { margin-bottom: 60px; }
+.month-header {
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    display: inline-block;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    background-clip: text; 
+    -webkit-text-fill-color: transparent;
+}
+.month-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.gallery-card {
+    background: var(--card-bg);
+    border: var(--border);
+    padding: 20px;
+    border-radius: 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.gallery-card:hover {
+    background: var(--card-bg-hover);
+    transform: translateY(-4px);
+}
+
+.gallery-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--primary-gradient);
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.date-label {
+    color: var(--accent-green);
+    font-weight: 600;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.delete-btn {
+    background: transparent;
+    border: 1px solid var(--delete-red);
+    color: var(--delete-red);
+    margin-top: 15px;
+    width: 100%;
+}
+
+.delete-btn:hover {
+    background: var(--delete-red);
+    color: white;
+}

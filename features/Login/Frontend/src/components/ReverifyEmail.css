@@ -1,0 +1,112 @@
+.reverify {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--bg-base);
+}
+
+.reverify__card {
+  width: min(520px, 100%);
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.reverify__title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.reverify__subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.reverify__alert {
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.reverify__alert.success {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--accent-light);
+}
+.reverify__alert.error {
+  border-color: rgba(244, 63, 94, 0.35);
+  background: rgba(244, 63, 94, 0.1);
+  color: #fda4af;
+}
+
+.reverify__form {
+  display: grid;
+  gap: 12px;
+}
+
+.reverify__field {
+  display: grid;
+  gap: 6px;
+}
+.reverify__field span {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.reverify__field input {
+  height: 44px;
+  border-radius: 12px;
+  padding: 0 12px;
+  background: rgba(8, 13, 20, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.reverify__row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.reverify__btn {
+  font-weight: 700;
+  font-size: 13px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  transition: opacity 0.2s;
+}
+.reverify__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.reverify__btn--ghost {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--accent-light);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.reverify__btn--primary {
+  margin-top: 4px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--radius-pill);
+  padding: 12px;
+}
+.reverify__btn--primary:hover:not(:disabled) {
+  background: var(--accent-light);
+}
+
+.reverify__home {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-light);
+}

@@ -1,0 +1,335 @@
+/* ============================================================
+   LEADERBOARD.CSS — FitStack Gamification Engine
+   Theme: Dark background + Neon Green (#00ff88) + Glassmorphism
+   Designed to match the Morph Daily / BMI aesthetic.
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Share+Tech+Mono&display=swap");
+
+/* ─── Page Shell ─────────────────────────────────────────────── */
+.lb-page {
+  min-height: 100vh;
+  background: #050d12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px 80px;
+  font-family: "Inter", sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── Ambient Glow Blobs ─────────────────────────────────────── */
+.lb-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.18;
+  pointer-events: none;
+  animation: lb-float 8s ease-in-out infinite;
+}
+.lb-blob-1 {
+  width: 500px;
+  height: 500px;
+  background: #00ff88;
+  top: -160px;
+  left: -160px;
+}
+.lb-blob-2 {
+  width: 400px;
+  height: 400px;
+  background: #00c8ff;
+  bottom: -120px;
+  right: -120px;
+  animation-delay: 4s;
+}
+
+@keyframes lb-float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50%       { transform: translateY(30px) scale(1.04); }
+}
+
+/* ─── Header ─────────────────────────────────────────────────── */
+.lb-header {
+  text-align: center;
+  margin-bottom: 48px;
+  position: relative;
+  z-index: 2;
+}
+
+.lb-badge {
+  display: inline-block;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #00ff88;
+  border: 1px solid #00ff88;
+  border-radius: 4px;
+  padding: 4px 14px;
+  margin-bottom: 18px;
+  text-shadow: 0 0 10px #00ff88;
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.25);
+}
+
+.lb-title {
+  font-size: clamp(36px, 7vw, 60px);
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 2px;
+  margin: 0 0 10px;
+  line-height: 1;
+}
+
+.lb-title span {
+  color: #00ff88;
+  text-shadow: 0 0 24px #00ff88, 0 0 60px rgba(0, 255, 136, 0.4);
+}
+
+.lb-subtitle {
+  font-family: "Share Tech Mono", monospace;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.38);
+  margin: 0;
+}
+
+/* ─── Board Container ────────────────────────────────────────── */
+.lb-board {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ─── Horizontal User Card ───────────────────────────────────── */
+.lb-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  cursor: default;
+  animation: lb-slide-in 0.4s ease both;
+}
+
+@keyframes lb-slide-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.lb-card:hover {
+  transform: translateY(-3px) scale(1.012);
+  box-shadow: 0 0 28px rgba(0, 255, 136, 0.22), 0 8px 32px rgba(0, 0, 0, 0.4);
+  border-color: rgba(0, 255, 136, 0.35);
+}
+
+/* Stagger children animation delay */
+.lb-card:nth-child(1) { animation-delay: 0.05s; }
+.lb-card:nth-child(2) { animation-delay: 0.10s; }
+.lb-card:nth-child(3) { animation-delay: 0.15s; }
+.lb-card:nth-child(4) { animation-delay: 0.20s; }
+.lb-card:nth-child(5) { animation-delay: 0.25s; }
+
+/* ─── Top-3 Highlights ───────────────────────────────────────── */
+.lb-card.rank-1 {
+  border-color: rgba(255, 215, 0, 0.45);
+  background: linear-gradient(120deg, rgba(255, 215, 0, 0.07), rgba(255, 255, 255, 0.03));
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.15);
+}
+.lb-card.rank-1:hover {
+  box-shadow: 0 0 36px rgba(255, 215, 0, 0.35), 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+.lb-card.rank-2 {
+  border-color: rgba(192, 192, 192, 0.4);
+  background: linear-gradient(120deg, rgba(192, 192, 192, 0.06), rgba(255, 255, 255, 0.03));
+  box-shadow: 0 0 16px rgba(192, 192, 192, 0.12);
+}
+
+.lb-card.rank-3 {
+  border-color: rgba(205, 127, 50, 0.4);
+  background: linear-gradient(120deg, rgba(205, 127, 50, 0.07), rgba(255, 255, 255, 0.03));
+  box-shadow: 0 0 16px rgba(205, 127, 50, 0.12);
+}
+
+/* ─── Left Side (rank + username) ───────────────────────────── */
+.lb-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.lb-rank {
+  font-family: "Share Tech Mono", monospace;
+  font-size: 22px;
+  min-width: 42px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.55);
+  flex-shrink: 0;
+}
+
+.lb-card.rank-1 .lb-rank { color: #ffd700; text-shadow: 0 0 14px #ffd700; font-size: 28px; }
+.lb-card.rank-2 .lb-rank { color: #c0c0c0; text-shadow: 0 0 10px #c0c0c0; font-size: 26px; }
+.lb-card.rank-3 .lb-rank { color: #cd7f32; text-shadow: 0 0 10px #cd7f32; font-size: 25px; }
+
+.lb-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00ff88, #00c8ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #050d12;
+  flex-shrink: 0;
+  box-shadow: 0 0 14px rgba(0, 255, 136, 0.35);
+}
+
+.lb-card.rank-1 .lb-avatar { background: linear-gradient(135deg, #ffd700, #ffaa00); box-shadow: 0 0 18px rgba(255, 215, 0, 0.5); }
+.lb-card.rank-2 .lb-avatar { background: linear-gradient(135deg, #c0c0c0, #888); box-shadow: 0 0 14px rgba(192, 192, 192, 0.4); }
+.lb-card.rank-3 .lb-avatar { background: linear-gradient(135deg, #cd7f32, #8b4a00); box-shadow: 0 0 14px rgba(205, 127, 50, 0.4); }
+
+.lb-name-block {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lb-username {
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lb-email {
+  font-family: "Share Tech Mono", monospace;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.32);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── Right Side (points) ────────────────────────────────────── */
+.lb-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.lb-points {
+  font-family: "Share Tech Mono", monospace;
+  font-size: 26px;
+  font-weight: 700;
+  color: #00ff88;
+  text-shadow: 0 0 16px #00ff88, 0 0 40px rgba(0, 255, 136, 0.45);
+  line-height: 1;
+}
+
+.lb-card.rank-1 .lb-points { font-size: 30px; text-shadow: 0 0 20px #00ff88, 0 0 60px rgba(0, 255, 136, 0.5); }
+
+.lb-pts-label {
+  font-family: "Share Tech Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(0, 255, 136, 0.5);
+  margin-top: 2px;
+}
+
+/* ─── Divider bar on #1 card ─────────────────────────────────── */
+.lb-card.rank-1::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 16px 0 0 16px;
+  background: linear-gradient(180deg, #ffd700, #ffaa00);
+  box-shadow: 0 0 14px #ffd700;
+}
+.lb-card {
+  position: relative;
+}
+
+/* ─── Empty / Error States ───────────────────────────────────── */
+.lb-empty {
+  text-align: center;
+  padding: 60px 20px;
+  font-family: "Share Tech Mono", monospace;
+  color: rgba(255, 255, 255, 0.28);
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.lb-empty-icon {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 16px;
+  filter: grayscale(1) opacity(0.4);
+}
+
+/* ─── Loading Pulse ──────────────────────────────────────────── */
+.lb-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 60px 0;
+  font-family: "Share Tech Mono", monospace;
+  color: #00ff88;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+.lb-spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(0, 255, 136, 0.15);
+  border-top-color: #00ff88;
+  border-radius: 50%;
+  animation: lb-spin 0.8s linear infinite;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+}
+
+@keyframes lb-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #050d12; }
+::-webkit-scrollbar-thumb { background: #00ff8844; border-radius: 4px; }
+
+/* ─── Responsive Adjustments ─────────────────────────────────── */
+@media (max-width: 600px) {
+  .lb-page { padding: 40px 10px 60px; }
+  .lb-card { padding: 14px 16px; gap: 8px; }
+  .lb-left { gap: 12px; }
+  .lb-rank { font-size: 18px; min-width: 28px; }
+  .lb-card.rank-1 .lb-rank { font-size: 22px; }
+  .lb-card.rank-2 .lb-rank { font-size: 20px; }
+  .lb-card.rank-3 .lb-rank { font-size: 19px; }
+  .lb-avatar { width: 36px; height: 36px; font-size: 14px; }
+  .lb-username { font-size: 14px; }
+  .lb-email { font-size: 10px; }
+  .lb-points { font-size: 20px; }
+  .lb-card.rank-1 .lb-points { font-size: 24px; }
+}
