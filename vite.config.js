@@ -8,23 +8,23 @@ export default defineConfig({
     strictPort: false,
     proxy: {
       "/diet-plan": {
-        target: "http://localhost:3000",
+        target: "http://localhost:5000",
         changeOrigin: true,
       },
       "/diet-plan-pdf": {
-        target: "http://localhost:3000",
+        target: "http://localhost:5000",
         changeOrigin: true,
       },
       "/api/calorie": {
-        target: "http://localhost:5001",
+        target: "http://localhost:5000",
         changeOrigin: true,
       },
       "/api/diary": {
-        target: "http://localhost:5001",
+        target: "http://localhost:5000",
         changeOrigin: true,
       },
       "/api/gallery": {
-        target: "http://localhost:5002",
+        target: "http://localhost:5000",
         changeOrigin: true,
       },
       "/api/workouts": {
@@ -38,7 +38,7 @@ export default defineConfig({
       },
       // Login / Auth backend (port 5003)
       "/api/v1": {
-        target: "http://localhost:5003",
+        target: "http://localhost:5000",
         changeOrigin: true,
       },
     },
